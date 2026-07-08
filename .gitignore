@@ -1,0 +1,18 @@
+# Terraform state and provider cache — never commit these
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Real secret values — keep examples, not actuals
+terraform.tfvars
+backend.hcl
+*.auto.tfvars
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

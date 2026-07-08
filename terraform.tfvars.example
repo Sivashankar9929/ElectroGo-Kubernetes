@@ -1,0 +1,43 @@
+# terraform.tfvars — gitignore this file, it will contain the real MySQL password.
+# Commit terraform.tfvars.example instead.
+
+resource_group_name = "rg-electrogo-platform"
+location             = "australiaeast"
+
+vnet_name             = "vnet-electrogo"
+vnet_address_space    = ["10.0.0.0/16"]
+public_subnet_name    = "snet-electrogo-public"
+public_subnet_prefix  = ["10.0.1.0/24"]
+private_subnet_name   = "snet-electrogo-private"
+private_subnet_prefix = ["10.0.2.0/24"]
+
+cluster_name         = "aks-electrogo"
+dns_prefix           = "electrogo"
+kubernetes_version   = "1.29.4"          # <-- verify this is offered in australiaeast for your subscription before apply
+system_node_count    = 1
+system_node_vm_size  = "Standard_D2s_v3"
+user_node_vm_size    = "Standard_B2s_v2"
+enable_agic          = false             # flip to true only after the App Gateway exists (Pass 2)
+
+# Private DNS — internal-only IPs
+aks_lb_private_ip        = "10.0.16.250"
+nginx_ingress_private_ip = "10.0.16.251"
+
+gateway_subnet_prefix      = ["10.0.255.0/27"]
+vpn_gateway_name           = "vnet-electrogo-gateway"
+vpn_gateway_public_ip_name= "vnet-electrogo-gateway-pip"
+vpn_gateway_sku            = "VpnGw1AZ"
+vpn_client_address_pool    = ["172.16.201.0/24"]
+vpn_root_cert_path         = "./certs/vpn-root.cer"
+
+acr_name                = "electrogoacr20250630"   # <-- confirm this matches your real ACR
+acr_resource_group_name = "electrogo-rg"           # <-- confirm this matches where your ACR actually lives
+
+mysql_server_name     = "mysql-electrogo-prod"
+mysql_admin_username  = "dbadmin"
+mysql_admin_password  = "<SET_YOUR_OWN_PASSWORD_HERE>"
+mysql_version         = "8.0.21"
+mysql_sku_name        = "B_Standard_B1ms"
+mysql_storage_size_gb = 20
+mysql_database_name   = "electrogo"
+

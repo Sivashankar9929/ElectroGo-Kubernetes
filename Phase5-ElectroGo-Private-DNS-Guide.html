@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Phase 5 ��� ElectroGo Portal + PowerShell Edition</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {  background-color: #f8f8f8; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ef2929; } /* Alert */
+    code span.an { color: #8f5902; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #204a87; } /* Attribute */
+    code span.bn { color: #0000cf; } /* BaseN */
+    code span.cf { color: #204a87; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4e9a06; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #8f5902; font-style: italic; } /* Comment */
+    code span.cv { color: #8f5902; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #8f5902; font-weight: bold; font-style: italic; } /* Documentation */
+    code span.dt { color: #204a87; } /* DataType */
+    code span.dv { color: #0000cf; } /* DecVal */
+    code span.er { color: #a40000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #0000cf; } /* Float */
+    code span.fu { color: #204a87; font-weight: bold; } /* Function */
+    code span.im { } /* Import */
+    code span.in { color: #8f5902; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #204a87; font-weight: bold; } /* Keyword */
+    code span.op { color: #ce5c00; font-weight: bold; } /* Operator */
+    code span.ot { color: #8f5902; } /* Other */
+    code span.pp { color: #8f5902; font-style: italic; } /* Preprocessor */
+    code span.sc { color: #ce5c00; font-weight: bold; } /* SpecialChar */
+    code span.ss { color: #4e9a06; } /* SpecialString */
+    code span.st { color: #4e9a06; } /* String */
+    code span.va { color: #000000; } /* Variable */
+    code span.vs { color: #4e9a06; } /* VerbatimString */
+    code span.wa { color: #8f5902; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="/dev/null" />
+
+<style>
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1a1a1a; max-width: 100%; margin: 0; padding: 0 10px; }
+h1 { font-size: 20pt; border-bottom: 3px solid #0078D4; padding-bottom: 6px; margin-top: 28px; color: #0078D4; }
+h2 { font-size: 15pt; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-top: 22px; color: #0078D4; }
+h3 { font-size: 12.5pt; margin-top: 16px; color: #333; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.7pt; background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f6f8fa; border: 1px solid #d8d8d8; border-radius: 5px; padding: 10px; overflow-x: auto; font-size: 8.3pt; line-height: 1.35; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 9.2pt; page-break-inside: avoid; }
+th, td { border: 1px solid #ccc; padding: 5px 8px; text-align: left; }
+th { background: #0078D4; color: white; }
+tr:nth-child(even) { background: #f7f9fb; }
+blockquote { border-left: 4px solid #0078D4; margin: 10px 0; padding: 6px 14px; background: #f2f8fd; font-size: 9.5pt; }
+#TOC { background: #f7f9fb; border: 1px solid #ddd; padding: 14px 24px; border-radius: 6px; }
+a { color: #0078D4; text-decoration: none; }
+hr { border: none; border-top: 1px solid #ddd; margin: 22px 0; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Phase 5 ��� ElectroGo Portal + PowerShell Edition</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#phase-5-kubernetes-orchestration-aks"
+id="toc-phase-5-kubernetes-orchestration-aks">Phase 5 — Kubernetes
+Orchestration (AKS)</a>
+<ul>
+<li><a
+href="#electrogo-platform-complete-spoon-fed-runbook-kubernetes-only-private-dns-portal-powershell-edition"
+id="toc-electrogo-platform-complete-spoon-fed-runbook-kubernetes-only-private-dns-portal-powershell-edition">ElectroGo
+Platform — Complete Spoon-Fed Runbook (Kubernetes-Only, Private-DNS,
+Portal + PowerShell Edition)</a></li>
+<li><a href="#why-this-edition-exists"
+id="toc-why-this-edition-exists">Why this edition exists</a></li>
+<li><a href="#table-of-contents" id="toc-table-of-contents">Table of
+Contents</a></li>
+<li><a href="#prerequisites-and-one-time-setup-portal-powershell"
+id="toc-prerequisites-and-one-time-setup-portal-powershell">1.
+Prerequisites and one-time setup (Portal + PowerShell)</a></li>
+<li><a href="#understanding-the-project-layout"
+id="toc-understanding-the-project-layout">2. Understanding the project
+layout</a></li>
+<li><a href="#filling-in-your-real-configuration-values"
+id="toc-filling-in-your-real-configuration-values">3. Filling in your
+real configuration values</a></li>
+<li><a href="#provisioning-everything-with-terraform"
+id="toc-provisioning-everything-with-terraform">4. Provisioning
+everything with Terraform</a></li>
+<li><a
+href="#verifying-the-resource-group-network-and-private-dns-zone-portal"
+id="toc-verifying-the-resource-group-network-and-private-dns-zone-portal">5.
+Verifying the resource group, network, and Private DNS zone
+(Portal)</a></li>
+<li><a href="#verifying-the-mysql-database-portal"
+id="toc-verifying-the-mysql-database-portal">6. Verifying the MySQL
+database (Portal)</a></li>
+<li><a
+href="#connecting-to-the-aks-cluster-with-powershell-and-verifying-it"
+id="toc-connecting-to-the-aks-cluster-with-powershell-and-verifying-it">7.
+Connecting to the AKS cluster with PowerShell and verifying it</a></li>
+<li><a href="#verifying-acr-is-attached-via-managed-identity-portal"
+id="toc-verifying-acr-is-attached-via-managed-identity-portal">8.
+Verifying ACR is attached via Managed Identity (Portal)</a></li>
+<li><a
+href="#building-and-pushing-the-application-image-portal-powershell-docker"
+id="toc-building-and-pushing-the-application-image-portal-powershell-docker">9.
+Building and pushing the application image (Portal + PowerShell +
+Docker)</a></li>
+<li><a href="#namespaces" id="toc-namespaces">10. Namespaces</a></li>
+<li><a href="#configmaps" id="toc-configmaps">11. ConfigMaps</a></li>
+<li><a href="#secrets-via-key-vault-and-the-csi-driver-portal-kubectl"
+id="toc-secrets-via-key-vault-and-the-csi-driver-portal-kubectl">12.
+Secrets via Key Vault and the CSI driver (Portal + kubectl)</a></li>
+<li><a
+href="#deployment-internal-services-and-verifying-the-app-is-running"
+id="toc-deployment-internal-services-and-verifying-the-app-is-running">13.
+Deployment, internal Services, and verifying the app is running</a></li>
+<li><a href="#ingress-internal-nginx-ingress-controller"
+id="toc-ingress-internal-nginx-ingress-controller">14. Ingress —
+internal NGINX Ingress Controller</a></li>
+<li><a href="#horizontal-pod-autoscaler"
+id="toc-horizontal-pod-autoscaler">15. Horizontal Pod
+Autoscaler</a></li>
+<li><a href="#cicd-pipeline-azure-devops-portal"
+id="toc-cicd-pipeline-azure-devops-portal">16. CI/CD pipeline (Azure
+DevOps Portal)</a></li>
+<li><a href="#full-documentation-and-screenshot-package"
+id="toc-full-documentation-and-screenshot-package">17. Full
+documentation and screenshot package</a></li>
+<li><a href="#troubleshooting-index" id="toc-troubleshooting-index">18.
+Troubleshooting index</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="phase-5-kubernetes-orchestration-aks">Phase 5 — Kubernetes
+Orchestration (AKS)</h1>
+<h2
+id="electrogo-platform-complete-spoon-fed-runbook-kubernetes-only-private-dns-portal-powershell-edition">ElectroGo
+Platform — Complete Spoon-Fed Runbook (Kubernetes-Only, Private-DNS,
+Portal + PowerShell Edition)</h2>
+<h3
+id="every-step-start-to-finish-no-azure-cli-no-public-ips-everything-via-portal-powershell-private-dns">Every
+step, start to finish — no Azure CLI, no public IPs, everything via
+Portal + PowerShell + Private DNS</h3>
+<p><strong>Goal:</strong> Run ElectroGo at scale on AKS with
+self-healing, autoscaling, and declarative configuration — provisioned
+entirely through Terraform, verified and operated through the
+<strong>Azure Portal</strong> and <strong>PowerShell</strong> (the Az
+PowerShell module, kubectl, Helm, Docker) — with no <code>az</code> CLI
+commands anywhere in this guide — and every user-facing endpoint kept
+<strong>internal-only</strong>, tied together by a Private DNS Zone
+instead of public IP addresses.</p>
+<h2 id="why-this-edition-exists">Why this edition exists</h2>
+<p>Two constraints shaped this version:</p>
+<ol type="1">
+<li><strong>No Azure CLI (<code>az</code>).</strong> Every place an
+<code>az</code> command would normally be used, this guide instead uses
+either a Portal click-path, or the <strong>Az PowerShell module</strong>
+(a genuinely different tool from the CLI —
+<code>Connect-AzAccount</code>, <code>Import-AzAksCredential</code>,
+etc.).</li>
+<li><strong>No public IPs.</strong> This subscription/environment
+restricts public IP creation. Every AKS-facing endpoint is internal-only
+with a fixed private IP, tied together by a Private DNS Zone
+(<code>electrogo.internal</code>). There’s also no standalone VM/Load
+Balancer in this version — Kubernetes-only, matching the Phase 5 (AKS)
+spec exactly.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Setup</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AKS <code>LoadBalancer</code> Service</td>
+<td>Internal, fixed private IP <code>10.0.16.250</code></td>
+</tr>
+<tr class="even">
+<td>Ingress</td>
+<td>NGINX (not AGIC), internal, fixed private IP
+<code>10.0.16.251</code></td>
+</tr>
+<tr class="odd">
+<td>DNS</td>
+<td>Private DNS Zone <code>electrogo.internal</code>, linked to the
+VNet</td>
+</tr>
+</tbody>
+</table>
+<p>Friendly names used throughout instead of raw IPs: -
+<code>http://aks-app.electrogo.internal</code> — direct AKS LoadBalancer
+Service - <code>http://electrogo.internal</code> — via NGINX Ingress
+(the “production” path)</p>
+<p><strong>Important constraint:</strong> because everything is
+internal, these names only resolve/connect from <strong>inside the
+VNet</strong> — a pod in the cluster, a peered network, or a VPN
+connection. Section 13.4 shows how to test this with a temporary debug
+pod, which needs nothing extra provisioned.</p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol type="1">
+<li>Prerequisites and one-time setup (Portal + PowerShell)</li>
+<li>Understanding the project layout</li>
+<li>Filling in your real configuration values</li>
+<li>Provisioning everything with Terraform</li>
+<li>Verifying the resource group, network, and Private DNS zone
+(Portal)</li>
+<li>Verifying the MySQL database (Portal)</li>
+<li>Connecting to the AKS cluster with PowerShell and verifying it</li>
+<li>Verifying ACR is attached via Managed Identity (Portal)</li>
+<li>Building and pushing the application image (Portal + PowerShell +
+Docker)</li>
+<li>Namespaces</li>
+<li>ConfigMaps</li>
+<li>Secrets via Key Vault and the CSI driver (Portal + kubectl)</li>
+<li>Deployment, internal Services, and verifying the app is running</li>
+<li>Ingress — internal NGINX Ingress Controller</li>
+<li>Horizontal Pod Autoscaler</li>
+<li>CI/CD pipeline (Azure DevOps Portal)</li>
+<li>Full documentation and screenshot package</li>
+<li>Troubleshooting index</li>
+</ol>
+<hr />
+<h2 id="prerequisites-and-one-time-setup-portal-powershell">1.
+Prerequisites and one-time setup (Portal + PowerShell)</h2>
+<h3 id="software-you-need-installed-locally">1.1 Software you need
+installed locally</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Check with</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Terraform ≥ 1.6</td>
+<td><code>terraform -version</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>Az PowerShell module</strong></td>
+<td><code>Get-Module -ListAvailable Az</code></td>
+<td>This replaces the Azure CLI entirely in this guide</td>
+</tr>
+<tr class="odd">
+<td>kubectl</td>
+<td><code>kubectl version --client</code></td>
+<td>Not Azure-specific — the standard Kubernetes tool</td>
+</tr>
+<tr class="even">
+<td>Helm</td>
+<td><code>helm version</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Docker Desktop</td>
+<td><code>docker version</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Git</td>
+<td><code>git --version</code></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Install the Az PowerShell module</strong> (one-time, if
+<code>Get-Module -ListAvailable Az</code> returns nothing):</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Install<span class="op">-</span>Module <span class="op">-</span>Name Az <span class="op">-</span>Scope CurrentUser <span class="op">-</span>Repository PSGallery <span class="op">-</span>Force</span></code></pre></div>
+<h3 id="sign-in-with-powershell-replaces-az-login">1.2 Sign in with
+PowerShell (replaces <code>az login</code>)</h3>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Connect<span class="op">-</span>AzAccount</span></code></pre></div>
+<p>This opens a browser window for interactive sign-in. Once signed in,
+confirm the right subscription is active:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Get<span class="op">-</span>AzContext</span></code></pre></div>
+<p>If it shows the wrong subscription (e.g., you have more than
+one):</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Set<span class="op">-</span>AzContext <span class="op">-</span>SubscriptionId <span class="st">&quot;&lt;your-subscription-id&gt;&quot;</span></span></code></pre></div>
+<blockquote>
+<p>Screenshot 00: Portal → your subscription’s <strong>Overview</strong>
+blade, to visually confirm the Subscription ID matches what
+<code>Get-AzContext</code> printed →
+<code>00-subscription-overview.png</code>.</p>
+</blockquote>
+<h3
+id="rotate-every-credential-that-has-previously-been-shared-or-exposed">1.3
+Rotate every credential that has previously been shared or exposed</h3>
+<p>If an Azure AD app secret or a database password was ever pasted into
+a chat, committed to a file, or shared outside a secrets manager, rotate
+it now — entirely through the Portal:</p>
+<ol type="1">
+<li>Portal → <strong>Microsoft Entra ID</strong> → <strong>App
+registrations</strong> → your app → <strong>Certificates &amp;
+secrets</strong> → delete the old secret → <strong>+ New client
+secret</strong> → copy the new value immediately (shown only once).</li>
+<li>Set a brand-new MySQL admin password directly in
+<code>terraform.tfvars</code> in Section 3.</li>
+</ol>
+<h3
+id="set-your-azure-credentials-as-environment-variables-for-terraform">1.4
+Set your Azure credentials as environment variables for Terraform</h3>
+<p>Terraform’s <code>azurerm</code> provider reads these automatically —
+find every value in the Portal, not via CLI:</p>
+<ul>
+<li><strong>Subscription ID:</strong> Portal →
+<strong>Subscriptions</strong> → your subscription → copy
+<strong>Subscription ID</strong>.</li>
+<li><strong>Tenant ID:</strong> Portal → <strong>Microsoft Entra
+ID</strong> → <strong>Overview</strong> → copy <strong>Tenant
+ID</strong>.</li>
+<li><strong>Client ID / Secret:</strong> from the App Registration in
+step 1.3.</li>
+</ul>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>ARM_CLIENT_ID       <span class="op">=</span> <span class="st">&quot;&lt;service-principal-app-id&gt;&quot;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>ARM_CLIENT_SECRET   <span class="op">=</span> <span class="st">&quot;&lt;the-new-secret-from-step-1.3&gt;&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>ARM_TENANT_ID       <span class="op">=</span> <span class="st">&quot;&lt;your-tenant-id&gt;&quot;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>ARM_SUBSCRIPTION_ID <span class="op">=</span> <span class="st">&quot;&lt;your-subscription-id&gt;&quot;</span></span></code></pre></div>
+<h3 id="set-the-terraform-remote-state-storage-key">1.5 Set the
+Terraform remote-state storage key</h3>
+<p>Portal → <strong>Storage accounts</strong> → your state storage
+account → <strong>Access keys</strong> → <strong>Show</strong> next to
+key1 → copy it.</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="va">$env</span><span class="op">:</span>ARM_ACCESS_KEY <span class="op">=</span> <span class="st">&quot;&lt;paste-key1-here&gt;&quot;</span></span></code></pre></div>
+<blockquote>
+<p>Screenshot 01: the state storage account’s
+<strong>Containers</strong> blade showing <code>tfstate</code> →
+<code>01-tfstate-container.png</code>.</p>
+</blockquote>
+<hr />
+<h2 id="understanding-the-project-layout">2. Understanding the project
+layout</h2>
+<pre><code>electrogo-platform/
+├── infra/
+│   ├── versions.tf, variables.tf, terraform.tfvars(.example)
+│   ├── main.tf                  resource group + module calls + Private DNS A records
+│   ├── aks.tf, acr-attach.tf, agic.tf (inert), keyvault.tf, outputs.tf
+│   └── modules/
+│       ├── network/    VNet + 4 subnets + Private DNS Zone + AKS identity/RBAC
+│       └── database/   private MySQL Flexible Server
+├── k8s/
+│   ├── base/            plain kubectl-apply manifests (internal LB, NGINX ingress)
+│   └── helm/electrogo-chart/  same, as a Helm chart
+├── pipelines/azure-pipelines-cd.yml
+└── docs/screenshots/</code></pre>
+<p>No <code>modules/compute</code> or <code>modules/loadbalancer</code>
+— this project is Kubernetes-only.</p>
+<hr />
+<h2 id="filling-in-your-real-configuration-values">3. Filling in your
+real configuration values</h2>
+<h3 id="copy-the-example-vars-file">3.1 Copy the example vars file</h3>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> electrogo<span class="op">-</span>platform\infra</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">copy</span> terraform<span class="op">.</span><span class="fu">tfvars</span><span class="op">.</span><span class="fu">example</span> terraform<span class="op">.</span><span class="fu">tfvars</span></span></code></pre></div>
+<h3 id="edit-terraform.tfvars">3.2 Edit terraform.tfvars</h3>
+<pre class="hcl"><code>mysql_admin_password    = &quot;&lt;a new password, 12+ chars&gt;&quot;
+acr_name                = &quot;&lt;your real ACR name&gt;&quot;
+acr_resource_group_name = &quot;&lt;the resource group your ACR actually lives in&gt;&quot;</code></pre>
+<p>Confirm the ACR name/resource group in the <strong>Portal</strong>:
+search <strong>Container registries</strong> → click yours → note the
+exact name and the <strong>Resource group</strong> shown on the Overview
+blade.</p>
+<p>The two private IP variables already have sensible defaults — leave
+them unless they collide with something else in your subscription:</p>
+<pre class="hcl"><code>aks_lb_private_ip        = &quot;10.0.16.250&quot;
+nginx_ingress_private_ip = &quot;10.0.16.251&quot;</code></pre>
+<h3 id="confirm-the-kubernetes-version-is-actually-available-portal">3.3
+Confirm the Kubernetes version is actually available (Portal)</h3>
+<ol type="1">
+<li>Portal → search <strong>Kubernetes services</strong> → <strong>+
+Create</strong> → <strong>Create a Kubernetes cluster</strong>.</li>
+<li>Basics tab → open the <strong>Kubernetes version</strong> dropdown
+for <strong>Australia East</strong> → confirm your chosen version (in
+<code>terraform.tfvars</code>) is listed.</li>
+<li><strong>Cancel the wizard</strong> — this was only a check, not a
+creation.</li>
+</ol>
+<hr />
+<h2 id="provisioning-everything-with-terraform">4. Provisioning
+everything with Terraform</h2>
+<p>Terraform itself is not the Azure CLI — it’s a separate,
+cloud-agnostic tool, and stays exactly as before, run from
+PowerShell:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> electrogo<span class="op">-</span>platform\infra</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>terraform init</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>terraform validate</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>terraform plan <span class="op">-</span>out<span class="op">=</span>tfplan</span></code></pre></div>
+<p>Read the plan. You should see roughly 20-24 resources to add,
+including: -
+<code>module.network.azurerm_private_dns_zone.internal</code> -
+<code>module.network.azurerm_private_dns_zone_virtual_network_link.internal</code>
+- <code>azurerm_private_dns_a_record.aks_app</code>,
+<code>.ingress</code></p>
+<p>…and <strong>no</strong> <code>azurerm_public_ip</code> resources
+anywhere. If you see any, stop and check
+<code>terraform.tfvars</code>/<code>main.tf</code> before applying.</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>terraform apply tfplan</span></code></pre></div>
+<p>Expect 12-18 minutes.</p>
+<blockquote>
+<p>Screenshot 02: terminal showing “Apply complete!” with resource
+counts → <code>02-terraform-apply-complete.png</code>.</p>
+</blockquote>
+<h3 id="save-the-outputs-youll-need-later">4.1 Save the outputs you’ll
+need later</h3>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>terraform output</span></code></pre></div>
+<p>Note: <code>key_vault_name</code>,
+<code>key_vault_secrets_provider_client_id</code>,
+<code>mysql_fqdn</code>, <code>private_dns_zone_name</code>.</p>
+<blockquote>
+<p>Screenshot 03: this terminal output →
+<code>03-terraform-outputs.png</code>.</p>
+</blockquote>
+<hr />
+<h2
+id="verifying-the-resource-group-network-and-private-dns-zone-portal">5.
+Verifying the resource group, network, and Private DNS zone
+(Portal)</h2>
+<ol type="1">
+<li>Portal → <strong>Resource groups</strong> →
+<code>rg-electrogo-platform</code> → confirm everything shows
+<strong>Succeeded</strong>.</li>
+<li>Click the <strong>Virtual network</strong>
+(<code>vnet-electrogo</code>) → <strong>Subnets</strong> → confirm 4
+subnets exist (<code>snet-electrogo-public</code> shows 0 connected
+devices — expected, it’s reserved/unused).</li>
+<li>Portal → search <strong>Private DNS zones</strong> →
+<code>electrogo.internal</code> → confirm it exists.</li>
+<li>Inside it → <strong>Virtual network links</strong> → confirm
+<code>link-electrogo-internal</code> shows <code>vnet-electrogo</code>
+linked, status <strong>Completed</strong>.</li>
+<li>Left menu → overview → confirm 2 A-records exist: <code>@</code> and
+<code>aks-app</code> (in addition to the default SOA/NS records). Click
+into each to see the IP value directly — this is also how you’ll check
+DNS values later instead of a CLI lookup command.</li>
+</ol>
+<blockquote>
+<p>Screenshot 04: the Private DNS zone’s record sets list →
+<code>04-private-dns-records.png</code>.</p>
+</blockquote>
+<hr />
+<h2 id="verifying-the-mysql-database-portal">6. Verifying the MySQL
+database (Portal)</h2>
+<ol type="1">
+<li>Portal → <strong>Azure Database for MySQL flexible servers</strong>
+→ <code>mysql-electrogo-prod-xxxxx</code>.</li>
+<li><strong>Overview</strong> → confirm <strong>Status:
+Available</strong>.</li>
+<li><strong>Networking</strong> → confirm <strong>Private access (VNet
+Integration)</strong>.</li>
+<li><strong>Databases</strong> → confirm <code>electrogo</code>
+exists.</li>
+</ol>
+<blockquote>
+<p>Screenshot 05: MySQL Overview blade →
+<code>05-mysql-overview.png</code>.</p>
+</blockquote>
+<hr />
+<h2
+id="connecting-to-the-aks-cluster-with-powershell-and-verifying-it">7.
+Connecting to the AKS cluster with PowerShell and verifying it</h2>
+<h3
+id="get-cluster-credentials-the-powershell-way-replaces-az-aks-get-credentials">7.1
+Get cluster credentials — the PowerShell way (replaces
+<code>az aks get-credentials</code>)</h3>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>Import<span class="op">-</span>AzAksCredential <span class="op">-</span>ResourceGroupName rg<span class="op">-</span>electrogo<span class="op">-</span>platform <span class="op">-</span>Name aks<span class="op">-</span>electrogo <span class="op">-</span>Force</span></code></pre></div>
+<p>This is an <strong>Az PowerShell</strong> cmdlet (module
+<code>Az.Aks</code>), not the Azure CLI — it merges AKS credentials into
+your local kubeconfig the same way <code>az aks get-credentials</code>
+would.</p>
+<h3 id="verify-with-kubectl">7.2 Verify with kubectl</h3>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>kubectl get nodes <span class="op">-</span>o wide</span></code></pre></div>
+<blockquote>
+<p>Screenshot 06: <code>kubectl get nodes -o wide</code> →
+<code>06-kubectl-get-nodes.png</code>.</p>
+</blockquote>
+<h3 id="also-verify-in-the-portal">7.3 Also verify in the Portal</h3>
+<ol type="1">
+<li>Portal → your AKS cluster (<code>aks-electrogo</code>) →
+<strong>Overview</strong> → confirm <strong>Status:
+Succeeded</strong>.</li>
+<li>Left menu → <strong>Node pools</strong> → confirm
+<code>systempool</code> and <code>userpool</code> both listed.</li>
+<li>Left menu → <strong>Kubernetes resources</strong> →
+<strong>Namespaces</strong> / <strong>Workloads</strong> — this Portal
+blade lets you browse pods, deployments, and services visually without
+any command at all, useful as a cross-check throughout the rest of this
+guide.</li>
+</ol>
+<blockquote>
+<p>Screenshot 07: the AKS <strong>Kubernetes resources →
+Namespaces</strong> blade → <code>07-aks-portal-view.png</code>.</p>
+</blockquote>
+<hr />
+<h2 id="verifying-acr-is-attached-via-managed-identity-portal">8.
+Verifying ACR is attached via Managed Identity (Portal)</h2>
+<ol type="1">
+<li>Portal → your ACR → <strong>Access control (IAM)</strong> →
+<strong>Role assignments</strong>.</li>
+<li>Confirm Role = <strong>AcrPull</strong>, assigned to the AKS kubelet
+identity.</li>
+</ol>
+<blockquote>
+<p>Screenshot 08: this role assignment →
+<code>08-acr-acrpull-roleassignment.png</code>.</p>
+</blockquote>
+<hr />
+<h2
+id="building-and-pushing-the-application-image-portal-powershell-docker">9.
+Building and pushing the application image (Portal + PowerShell +
+Docker)</h2>
+<h3
+id="enable-acr-admin-credentials-in-the-portal-replaces-az-acr-login">9.1
+Enable ACR admin credentials in the Portal (replaces
+<code>az acr login</code>)</h3>
+<ol type="1">
+<li>Portal → your ACR → <strong>Settings → Access keys</strong>.</li>
+<li>Toggle <strong>Admin user</strong> to <strong>Enabled</strong>.</li>
+<li>Copy the <strong>Login server</strong>, <strong>Username</strong>,
+and one of the <strong>Passwords</strong>.</li>
+</ol>
+<blockquote>
+<p>Screenshot 09: the ACR Access keys blade with Admin user enabled →
+<code>09-acr-access-keys.png</code>.</p>
+</blockquote>
+<h3 id="log-in-with-docker-powershell">9.2 Log in with Docker
+(PowerShell)</h3>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>docker login <span class="op">&lt;</span>login<span class="op">-</span>server<span class="op">&gt;</span> <span class="op">-</span>u <span class="op">&lt;</span>username<span class="op">&gt;</span> <span class="op">-</span>p <span class="op">&lt;</span>password<span class="op">&gt;</span></span></code></pre></div>
+<p><code>docker login</code> is a Docker CLI command, not the Azure
+CLI.</p>
+<h3 id="build-and-push">9.3 Build and push</h3>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> path\to\electrogo<span class="op">-</span>test</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>docker build <span class="op">-</span>t <span class="op">&lt;</span>login<span class="op">-</span>server<span class="op">&gt;/</span>electrogo<span class="op">-</span>app<span class="op">:</span>v1 <span class="op">.</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>docker push <span class="op">&lt;</span>login<span class="op">-</span>server<span class="op">&gt;/</span>electrogo<span class="op">-</span>app<span class="op">:</span>v1</span></code></pre></div>
+<p>Update the tag in <code>k8s/base/deployment.yaml</code> and
+<code>k8s/helm/electrogo-chart/values.yaml</code> from
+<code>latest</code> to <code>v1</code>.</p>
+<blockquote>
+<p>Screenshot 10: Portal → ACR → <strong>Repositories</strong> showing
+<code>electrogo-app</code> with tag <code>v1</code> →
+<code>10-acr-repositories.png</code>.</p>
+</blockquote>
+<p><strong>Afterward:</strong> consider disabling the ACR admin user
+again (Access keys → toggle <strong>Admin user</strong> off) — Managed
+Identity (Section 8) is what AKS actually uses to pull images at
+runtime; the admin account was only needed here for your local
+<code>docker push</code>.</p>
+<hr />
+<h2 id="namespaces">10. Namespaces</h2>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>kubectl apply <span class="op">-</span>f k8s<span class="op">/</span>base<span class="op">/</span>namespace<span class="op">-</span>dev<span class="op">.</span><span class="fu">yaml</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>kubectl apply <span class="op">-</span>f k8s<span class="op">/</span>base<span class="op">/</span>namespace<span class="op">-</span>prod<span class="op">.</span><span class="fu">yaml</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>kubectl get namespaces</span></code></pre></div>
+<blockquote>
+<p>Screenshot 11: <code>kubectl get namespaces</code> →
+<code>11-namespaces.png</code>.</p>
+</blockquote>
+<p>You can also confirm this visually: Portal → AKS cluster →
+<strong>Kubernetes resources → Namespaces</strong> → both
+<code>dev</code> and <code>prod</code> listed.</p>
+<hr />
+<h2 id="configmaps">11. ConfigMaps</h2>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>kubectl apply <span class="op">-</span>f k8s<span class="op">/</span>base<span class="op">/</span>configmap<span class="op">.</span><span class="fu">yaml</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>kubectl get configmap electrogo<span class="op">-</span>config <span class="op">-</span>n prod <span class="op">-</span>o yaml</span></code></pre></div>
+<blockquote>
+<p>Screenshot 12: <code>kubectl get configmap -n prod</code> →
+<code>12-configmap.png</code>.</p>
+</blockquote>
+<p>Portal cross-check: AKS cluster → <strong>Kubernetes resources →
+Configurations</strong> → <code>Config Maps</code> tab →
+<code>electrogo-config</code> listed with its keys visible.</p>
+<hr />
+<h2 id="secrets-via-key-vault-and-the-csi-driver-portal-kubectl">12.
+Secrets via Key Vault and the CSI driver (Portal + kubectl)</h2>
+<h3 id="get-the-terraform-generated-values">12.1 Get the
+Terraform-generated values</h3>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>terraform output key_vault_name</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>terraform output key_vault_secrets_provider_client_id</span></code></pre></div>
+<h3 id="fill-in-the-placeholders">12.2 Fill in the placeholders</h3>
+<p>Open <code>k8s/base/secretproviderclass.yaml</code> and replace the
+three <code>REPLACE_WITH_...</code> placeholders with the real values
+above and your tenant ID (Portal → Microsoft Entra ID → Overview →
+Tenant ID).</p>
+<h3 id="apply">12.3 Apply</h3>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>kubectl apply <span class="op">-</span>f k8s<span class="op">/</span>base<span class="op">/</span>secretproviderclass<span class="op">.</span><span class="fu">yaml</span></span></code></pre></div>
+<h3 id="verify-in-the-portal">12.4 Verify in the Portal</h3>
+<p>Portal → your Key Vault (name from 12.1) → <strong>Secrets</strong> →
+confirm <code>db-connection-string</code> exists.</p>
+<blockquote>
+<p>Screenshot 13: the Key Vault Secrets blade →
+<code>13-keyvault-secret.png</code>.</p>
+</blockquote>
+<hr />
+<h2
+id="deployment-internal-services-and-verifying-the-app-is-running">13.
+Deployment, internal Services, and verifying the app is running</h2>
+<h3 id="apply-the-deployment">13.1 Apply the Deployment</h3>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>kubectl apply <span class="op">-</span>f k8s<span class="op">/</span>base<span class="op">/</span>deployment<span class="op">.</span><span class="fu">yaml</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>kubectl rollout status deployment<span class="op">/</span>electrogo <span class="op">-</span>n prod</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>kubectl get pods <span class="op">-</span>n prod <span class="op">-</span>w</span></code></pre></div>
+<p>Wait for all 3 replicas <code>1/1 Running</code>, then
+<code>Ctrl+C</code>.</p>
+<blockquote>
+<p>Screenshot 14: <code>kubectl get pods -n prod</code> →
+<code>14-get-pods.png</code>.</p>
+</blockquote>
+<p>Portal cross-check: AKS cluster → <strong>Kubernetes resources →
+Workloads</strong> → <code>electrogo</code> deployment shows 3/3 pods
+ready.</p>
+<h3 id="apply-the-internal-services">13.2 Apply the internal
+Services</h3>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>kubectl apply <span class="op">-</span>f k8s<span class="op">/</span>base<span class="op">/</span>service<span class="op">-</span>clusterip<span class="op">.</span><span class="fu">yaml</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>kubectl apply <span class="op">-</span>f k8s<span class="op">/</span>base<span class="op">/</span>service<span class="op">-</span>loadbalancer<span class="op">.</span><span class="fu">yaml</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>kubectl get svc <span class="op">-</span>n prod</span></code></pre></div>
+<p><code>EXTERNAL-IP</code> shows the <strong>private</strong> IP
+<code>10.0.16.250</code> directly (not <code>&lt;pending&gt;</code>),
+since it was pinned explicitly — this is correct.</p>
+<blockquote>
+<p>Screenshot 15: <code>kubectl get svc -n prod</code> showing
+<code>10.0.16.250</code> → <code>15-get-svc.png</code>.</p>
+</blockquote>
+<h3 id="confirm-the-private-dns-record-portal-not-cli">13.3 Confirm the
+Private DNS record — Portal, not CLI</h3>
+<p>Portal → <strong>Private DNS zones</strong> →
+<code>electrogo.internal</code> → click the <code>aks-app</code> record
+set → confirm the IP value shown matches <code>10.0.16.250</code>.</p>
+<blockquote>
+<p>Screenshot 16: the <code>aks-app</code> record set detail pane →
+<code>16-dns-record-detail.png</code>.</p>
+</blockquote>
+<h3 id="actually-reach-the-app-from-a-debug-pod-inside-the-vnet">13.4
+Actually reach the app — from a debug pod inside the VNet</h3>
+<p>Since this is internal-only, test from inside the cluster’s own VNet
+using a temporary pod (kubectl, not Azure CLI):</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>kubectl run <span class="op">-</span>it <span class="op">--</span>rm dnstest <span class="op">--</span>image<span class="op">=</span>busybox <span class="op">--</span>restart<span class="op">=</span>Never <span class="op">-</span>n prod <span class="op">--</span> sh</span></code></pre></div>
+<p>Inside the pod:</p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nslookup</span> aks-app.electrogo.internal</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-qO-</span> http://aks-app.electrogo.internal</span></code></pre></div>
+<blockquote>
+<p>Screenshot 17: the wget output showing the ElectroGo homepage HTML →
+<code>17-app-response-internal.png</code>.</p>
+</blockquote>
+<hr />
+<h2 id="ingress-internal-nginx-ingress-controller">14. Ingress —
+internal NGINX Ingress Controller</h2>
+<p>AGIC isn’t used here (Application Gateway needs a public frontend IP
+by default). NGINX Ingress is used instead, internal, same fixed-IP
+pattern as Section 13.</p>
+<h3
+id="install-nginx-ingress-controller-with-an-internal-fixed-ip-lb">14.1
+Install NGINX Ingress Controller with an internal, fixed-IP LB</h3>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>helm repo add ingress<span class="op">-</span>nginx https<span class="op">://</span>kubernetes<span class="op">.</span><span class="fu">github</span><span class="op">.</span><span class="fu">io</span><span class="op">/</span>ingress<span class="op">-</span>nginx</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>helm repo update</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>helm install ingress<span class="op">-</span>nginx ingress<span class="op">-</span>nginx<span class="op">/</span>ingress<span class="op">-</span>nginx `</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>namespace ingress<span class="op">-</span>nginx <span class="op">--</span>create<span class="op">-</span>namespace `</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>set controller<span class="op">.</span><span class="fu">replicaCount</span><span class="op">=</span>2 `</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>set controller<span class="op">.</span><span class="fu">service</span><span class="op">.</span><span class="fu">annotations</span><span class="op">.</span><span class="st">&quot;service\.beta\.kubernetes\.io/azure-load-balancer-internal&quot;</span><span class="op">=</span><span class="st">&quot;true&quot;</span> `</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>set controller<span class="op">.</span><span class="fu">service</span><span class="op">.</span><span class="fu">annotations</span><span class="op">.</span><span class="st">&quot;service\.beta\.kubernetes\.io/azure-load-balancer-internal-subnet&quot;</span><span class="op">=</span><span class="st">&quot;snet-electrogo-aks&quot;</span> `</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>set controller<span class="op">.</span><span class="fu">service</span><span class="op">.</span><span class="fu">annotations</span><span class="op">.</span><span class="st">&quot;service\.beta\.kubernetes\.io/azure-load-balancer-ipv4&quot;</span><span class="op">=</span><span class="st">&quot;10.0.16.251&quot;</span> `</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>  <span class="op">--</span>set controller<span class="op">.</span><span class="fu">service</span><span class="op">.</span><span class="fu">loadBalancerIP</span><span class="op">=</span><span class="st">&quot;10.0.16.251&quot;</span></span></code></pre></div>
+<p>Helm is not the Azure CLI — a separate, standard Kubernetes package
+manager.</p>
+<div class="sourceCode" id="cb27"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>kubectl get svc <span class="op">-</span>n ingress<span class="op">-</span>nginx</span></code></pre></div>
+<p>Confirm <code>EXTERNAL-IP</code> shows <code>10.0.16.251</code>.</p>
+<blockquote>
+<p>Screenshot 18: <code>kubectl get svc -n ingress-nginx</code> →
+<code>18-nginx-ingress-svc.png</code>.</p>
+</blockquote>
+<h3 id="apply-the-ingress-manifest">14.2 Apply the Ingress manifest</h3>
+<div class="sourceCode" id="cb28"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>kubectl apply <span class="op">-</span>f k8s<span class="op">/</span>base<span class="op">/</span>ingress<span class="op">.</span><span class="fu">yaml</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>kubectl get ingress <span class="op">-</span>n prod</span></code></pre></div>
+<p>Confirm <code>ADDRESS</code> populates with <code>10.0.16.251</code>
+(1-2 minutes).</p>
+<blockquote>
+<p>Screenshot 19: <code>kubectl get ingress -n prod</code> →
+<code>19-get-ingress.png</code>.</p>
+</blockquote>
+<p>Portal cross-check: AKS cluster → <strong>Kubernetes resources →
+Services and ingresses</strong> → <code>electrogo-ingress</code> listed
+with its address.</p>
+<h3 id="verify-end-to-end-via-the-friendly-name">14.3 Verify end-to-end
+via the friendly name</h3>
+<p>From the debug pod (Section 13.4):</p>
+<div class="sourceCode" id="cb29"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-qO-</span> http://electrogo.internal</span></code></pre></div>
+<blockquote>
+<p>Screenshot 20: this output →
+<code>20-ingress-response.png</code>.</p>
+</blockquote>
+<hr />
+<h2 id="horizontal-pod-autoscaler">15. Horizontal Pod Autoscaler</h2>
+<div class="sourceCode" id="cb30"><pre
+class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>kubectl apply <span class="op">-</span>f k8s<span class="op">/</span>base<span class="op">/</span>hpa<span class="op">.</span><span class="fu">yaml</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>kubectl get hpa <span class="op">-</span>n prod</span></code></pre></div>
+<p>Optional load test from a debug pod:</p>
+<div class="sourceCode" id="cb31"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">kubectl</span> run <span class="at">-it</span> <span class="at">--rm</span> load-generator <span class="at">--image</span><span class="op">=</span>busybox <span class="at">--restart</span><span class="op">=</span>Never <span class="at">-n</span> prod <span class="at">--</span> <span class="dt">\</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  /bin/sh <span class="at">-c</span> <span class="st">&quot;while true; do wget -q -O- http://electrogo-clusterip; done&quot;</span></span></code></pre></div>
+<p>Watch <code>kubectl get hpa -n prod -w</code> — replicas should
+climb, then delete the load generator.</p>
+<blockquote>
+<p>Screenshot 21: <code>kubectl get hpa -n prod</code> with real
+percentages → <code>21-get-hpa.png</code>.</p>
+</blockquote>
+<p>Portal cross-check: AKS cluster → <strong>Insights</strong> (if
+enabled) or <strong>Kubernetes resources → Workloads</strong> shows
+current replica counts alongside the HPA’s target.</p>
+<hr />
+<h2 id="cicd-pipeline-azure-devops-portal">16. CI/CD pipeline (Azure
+DevOps Portal)</h2>
+<p>All setup here is done through the Azure DevOps web Portal — no CLI
+involved at any point.</p>
+<h3 id="service-connections">16.1 Service connections</h3>
+<ol type="1">
+<li>Azure DevOps → your project → <strong>Project Settings</strong> →
+<strong>Service connections</strong> → <strong>New service
+connection</strong>:
+<ul>
+<li><strong>Azure Resource Manager</strong> → Service principal
+(automatic) → select your subscription and
+<code>rg-electrogo-platform</code> → name it
+<code>sc-azure-electrogo</code> → <strong>Save</strong>.</li>
+<li><strong>Docker Registry</strong> → Registry type: Azure Container
+Registry → select your ACR → name it <code>sc-acr-electrogo</code> →
+<strong>Save</strong>.</li>
+</ul></li>
+</ol>
+<h3 id="variable-group">16.2 Variable group</h3>
+<p><strong>Pipelines → Library → + Variable group</strong> → name it
+<code>electrogo-tf-outputs</code> → add: -
+<code>TF_KEY_VAULT_NAME</code> - <code>TF_KV_CSI_CLIENT_ID</code> -
+<code>TF_TENANT_ID</code></p>
+<p>using the values from Section 4.1 / your tenant ID.</p>
+<h3 id="environment-and-pipeline">16.3 Environment and pipeline</h3>
+<ol type="1">
+<li><strong>Pipelines → Environments → New environment</strong> → name
+<code>aks-prod</code>.</li>
+<li><strong>Pipelines → New pipeline</strong> → <strong>Azure Repos
+Git</strong> → your repo → <strong>Existing Azure Pipelines YAML
+file</strong> → path
+<code>/pipelines/azure-pipelines-cd.yml</code>.</li>
+<li>Before running: <strong>Variables → Variable groups</strong> → link
+<code>electrogo-tf-outputs</code>.</li>
+<li><strong>Run</strong>.</li>
+</ol>
+<p>The pipeline itself still uses <code>az aks get-credentials</code>
+internally (inside the <code>AzureCLI@2</code> task) since Azure DevOps’
+native Azure CLI task is the standard, well-supported way to
+authenticate a pipeline agent — this is the one place CLI usage remains,
+purely because it’s running unattended inside a Microsoft-hosted agent
+rather than being a step you type yourself.</p>
+<blockquote>
+<p>Screenshot 22: the completed pipeline run →
+<code>22-pipeline-run.png</code>.</p>
+</blockquote>
+<hr />
+<h2 id="full-documentation-and-screenshot-package">17. Full
+documentation and screenshot package</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Filename</th>
+<th>Proves</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td>subscription-overview</td>
+<td>Correct subscription/tenant</td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td>tfstate-container</td>
+<td>Remote state backend exists</td>
+</tr>
+<tr class="odd">
+<td>02</td>
+<td>terraform-apply-complete</td>
+<td>Full infra provisioned, no public IPs</td>
+</tr>
+<tr class="even">
+<td>03</td>
+<td>terraform-outputs</td>
+<td>Key values retrieved</td>
+</tr>
+<tr class="odd">
+<td>04</td>
+<td>private-dns-records</td>
+<td>Private DNS zone with both A records</td>
+</tr>
+<tr class="even">
+<td>05</td>
+<td>mysql-overview</td>
+<td>Database available, private</td>
+</tr>
+<tr class="odd">
+<td>06</td>
+<td>kubectl-get-nodes</td>
+<td>Cluster healthy</td>
+</tr>
+<tr class="even">
+<td>07</td>
+<td>aks-portal-view</td>
+<td>Kubernetes resources visible in Portal</td>
+</tr>
+<tr class="odd">
+<td>08</td>
+<td>acr-acrpull-roleassignment</td>
+<td>ACR attached via Managed Identity</td>
+</tr>
+<tr class="even">
+<td>09</td>
+<td>acr-access-keys</td>
+<td>Admin credentials enabled for image push</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>acr-repositories</td>
+<td>Image pushed</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>namespaces</td>
+<td>dev/prod active</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>configmap</td>
+<td>Config applied</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>keyvault-secret</td>
+<td>Secret exists in Key Vault</td>
+</tr>
+<tr class="odd">
+<td>14</td>
+<td>get-pods</td>
+<td>App pods running</td>
+</tr>
+<tr class="even">
+<td>15</td>
+<td>get-svc</td>
+<td>Internal LB with fixed private IP</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>dns-record-detail</td>
+<td>DNS record IP confirmed via Portal</td>
+</tr>
+<tr class="even">
+<td>17</td>
+<td>app-response-internal</td>
+<td>App reachable via Private DNS, from inside VNet</td>
+</tr>
+<tr class="odd">
+<td>18</td>
+<td>nginx-ingress-svc</td>
+<td>NGINX ingress internal LB up</td>
+</tr>
+<tr class="even">
+<td>19</td>
+<td>get-ingress</td>
+<td>Ingress showing internal ADDRESS</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>ingress-response</td>
+<td>App reachable via electrogo.internal</td>
+</tr>
+<tr class="even">
+<td>21</td>
+<td>get-hpa</td>
+<td>Autoscaler reporting real metrics</td>
+</tr>
+<tr class="odd">
+<td>22</td>
+<td>pipeline-run</td>
+<td>CI/CD deploying successfully</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="troubleshooting-index">18. Troubleshooting index</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Import-AzAksCredential</code> fails with an auth error</td>
+<td>Not signed in, or wrong subscription active</td>
+<td>Re-run <code>Connect-AzAccount</code> and <code>Set-AzContext</code>
+(Section 1.2)</td>
+</tr>
+<tr class="even">
+<td><code>terraform apply</code> fails: PublicIPCountLimitReached or a
+policy-denial message</td>
+<td>Subscription restricts public IPs</td>
+<td>Confirm no <code>azurerm_public_ip</code> resources appear in
+<code>terraform plan</code></td>
+</tr>
+<tr class="odd">
+<td><code>EXTERNAL-IP</code> on a Service shows
+<code>&lt;pending&gt;</code> forever</td>
+<td><code>loadBalancerIP</code> annotation typo, or IP already in use in
+that subnet</td>
+<td>Re-check annotation keys against Section 13.2/14.1</td>
+</tr>
+<tr class="even">
+<td>Can’t <code>wget</code>/reach the app at all</td>
+<td>Testing from outside the cluster’s VNet</td>
+<td>Expected — use a debug pod (Section 13.4)</td>
+</tr>
+<tr class="odd">
+<td><code>docker login</code> fails</td>
+<td>ACR admin user not enabled, or wrong credentials</td>
+<td>Re-check Section 9.1</td>
+</tr>
+<tr class="even">
+<td>Pods <code>ImagePullBackOff</code></td>
+<td>Image tag not in ACR yet</td>
+<td>Section 9</td>
+</tr>
+<tr class="odd">
+<td>Pods <code>CreateContainerConfigError</code></td>
+<td>SecretProviderClass placeholders not filled in</td>
+<td>Section 12</td>
+</tr>
+<tr class="even">
+<td>App can’t connect to DB</td>
+<td>Wrong env var name</td>
+<td>Must be <code>ConnectionStrings__DefaultConnection</code></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
